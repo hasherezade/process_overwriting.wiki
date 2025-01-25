@@ -68,3 +68,9 @@ Process Herpaderping:
 5. creates the first thread within the process (using `NtCreateThreadEx`), making the payload run using the previous, cached content of the file
 
 In case of Process Overwriting, the APIs used are more like in case of the original Process Hollowing. The process is created by the classic, higher-level API, and loaded from the target's file. The payload is never written into a file, but written over the already loaded image.
+
+Process Overwriting:
+1. creates a suspended process from a benign file (with CFG disabled)
+2. maps the payload in memory, and writes it over the originally mapped image (without unmapping of the original image)
+3. updates the entry point of the process to the entry point of the payload
+4. resumes the process, executing the replaced PE
