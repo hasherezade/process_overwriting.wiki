@@ -8,6 +8,8 @@ With its help, you can replace the main executable (not a DLL) of the target pro
 
 It works only for a newly created process - injection to existing processes is not supported with this technique.
 
+WARNING: The size of the target image must be NOT SMALLER than the size of the payload image.
+
 ## How does it look in memory?
 
 The payload is mapped as `MEM_IMAGE`, each of its section has appropriate rights set. The name of the image points to the original file of the target.
