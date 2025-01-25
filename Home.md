@@ -4,11 +4,19 @@
 
 Process Overwriting is a PE injection technique, closely related to [Process Hollowing](https://github.com/hasherezade/libpeconv/tree/master/run_pe) and [Module Overloading](https://github.com/hasherezade/module_overloading).
 
+With its help, you can replace the main executable (not a DLL) of the target process.
+
+It works only for a newly created process - injection to existing processes is not supported with this technique.
+
 ## How does it look in memory?
 
 The payload is mapped as `MEM_IMAGE`, each of its section has appropriate rights set. The name of the image points to the original file of the target.
 
 ![](https://github.com/hasherezade/process_overwriting/blob/master/docs/img/demo_view.png)
+
+## Does it work on Windows 11 24H2?
+
+Yes. See the video: https://youtu.be/sZ8tMwKfvXw
 
 ## What is the difference between Process Overwriting and Process Hollowing (a.k.a. RunPE)?
 
