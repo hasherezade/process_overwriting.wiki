@@ -76,3 +76,6 @@ Process Overwriting:
 2. maps the payload in memory, and writes it over the originally mapped image (without unmapping of the original image)
 3. updates the entry point of the process to the entry point of the payload
 4. resumes the process, executing the replaced PE
+
+Both techniques allow to map a payload as MEM_IMAGE. Yet, only in case of Process Overwriting the payload is mapped as a named image - so, exactly as the normal PE would be mapped.
+ 
