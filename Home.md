@@ -2,7 +2,7 @@
 
 ## What is it?
 
-Process Overwriting is a PE injection technique, closely related to [Process Hollowing](https://github.com/hasherezade/libpeconv/tree/master/run_pe) and [Module Overloading](https://github.com/hasherezade/module_overloading).
+Process Overwriting is a process impersonation (PE injection) technique, closely related to [Process Hollowing](https://github.com/hasherezade/libpeconv/tree/master/run_pe) and [Module Overloading](https://github.com/hasherezade/module_overloading).
 
 With its help, you can replace the main executable (not a DLL) of the target process.
 
@@ -54,3 +54,18 @@ Cons:
 + The target's ImageSize must not be smaller than payload's ImageSize (remember we are using only the memory that was already allocated!) - *this limitation does not occur in other flavors of Process Hollowing*
 + Can be detected by comparing of the module in memory with corresponding file ([PE-sieve](https://github.com/hasherezade/pe-sieve/) detects it) - *just like every variant of Process Hollowing*
 
+## How it compares to Process Herpaderping?
+
+[Process Herpaderping](https://github.com/jxy-s/herpaderping) is another process impersonation technique, that can be used as a replacement of Process Hollowing. Yet, its mechanics is very different than Process Overwriting.
+
+Process Herpaderping can be grouped together with the techniques such as Process Doppleganging, and Process Ghosting. They all rely on first creating a section, and then creating a process from this section (using `NtCreateProcessEx` API). What differs between them is, how do they obfuscate the fact that the file the process was created from is in fact a malicious executable.
+
+Process Herpaderping:
+1. creates a section from a file on the disk
+2. writes a malicious payload into it
+3. creates a section from this file
+4. creates an inactive process from the section (using `NtCreateProcessEx`)
+5. modifies the file
+6. creates the first thread within the process (using `NtCreateThreadEx`)
+
+In case of Process Overwriting, the APIs used are more like in case of the original Process Hollowing. The process is created by the classic, higher-level API, and loaded from the target's file. The payload is never written into a file, but written over the already loaded image.
