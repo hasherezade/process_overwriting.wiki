@@ -18,7 +18,7 @@ The payload is mapped as `MEM_IMAGE`, each of its section has appropriate rights
 
 Yes. See the video: https://youtu.be/sZ8tMwKfvXw
 
-## What is the difference between Process Overwriting and Process Hollowing (a.k.a. RunPE)?
+## How it compares to Process Hollowing (a.k.a. RunPE)?
 
 Process Hollowing (aka RunPE) is an old and popular PE injection technique. It comes in has variety of flavors, but there are some steps in common:
 1. Start by creating a process in a suspended state
