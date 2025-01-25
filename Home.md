@@ -61,11 +61,10 @@ Cons:
 Process Herpaderping can be grouped together with the techniques such as Process Doppleganging, and Process Ghosting. They all rely on first creating a section, and then creating a process from this section (using `NtCreateProcessEx` API). What differs between them is, how do they obfuscate the fact that the file the process was created from is in fact a malicious executable.
 
 Process Herpaderping:
-1. creates a section from a file on the disk
-2. writes a malicious payload into it
-3. creates a section from this file
-4. creates an inactive process from the section (using `NtCreateProcessEx`)
-5. modifies the file
-6. creates the first thread within the process (using `NtCreateThreadEx`)
+1. creates a file, writes a malicious payload into it, keeps a handle open
+2. creates a section from the file
+3. creates an inactive process from the section (using `NtCreateProcessEx`)
+4. modifies the file, overwriting it with a benign content
+5. creates the first thread within the process (using `NtCreateThreadEx`), making the payload run using the previous, cached content of the file
 
 In case of Process Overwriting, the APIs used are more like in case of the original Process Hollowing. The process is created by the classic, higher-level API, and loaded from the target's file. The payload is never written into a file, but written over the already loaded image.
