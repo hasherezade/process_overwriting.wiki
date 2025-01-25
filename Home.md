@@ -4,6 +4,12 @@
 
 Process Overwriting is a PE injection technique, closely related to [Process Hollowing](https://github.com/hasherezade/libpeconv/tree/master/run_pe) and [Module Overloading](https://github.com/hasherezade/module_overloading).
 
+## How does it look in memory?
+
+The payload is mapped as `MEM_IMAGE`, each of its section has appropriate rights set. The name of the image points to the original file of the target.
+
+![](https://github.com/hasherezade/process_overwriting/blob/master/docs/img/demo_view.png)
+
 ## What is the difference between Process Overwriting and Process Hollowing (a.k.a. RunPE)?
 
 Process Hollowing (aka RunPE) is an old and popular PE injection technique. It comes in has variety of flavors, but there are some steps in common:
